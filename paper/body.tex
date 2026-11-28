@@ -1,0 +1,64 @@
+\section{Setting}
+Let $G$ be a finite abelian group of order $N$ and $K$ a field such that $N\neq0$ in $K$ and $K$ contains a primitive root of unity of order $\exp(G)$. The character table $F_G\in K^{\widehat G\times G}$, $F_G(\chi,g)=\chi(g)$, is the matrix of the Fourier transform of $G$. Logarithms are to base~$2$; $\supp M$ is the number of nonzero entries of $M$.
+
+A \emph{layered linear circuit of depth $d$} for $A\in K^{O\times I}$ is a factorization $A=L_d\cdots L_1$ with $L_1\in K^{V_1\times I}$, $L_s\in K^{V_s\times V_{s-1}}$ and $L_d\in K^{O\times V_{d-1}}$. Its wires are the nonzero entries; $S_s=\supp L_s$ and $S=\sum_s S_s$. Coefficients are arbitrary and fan-in is unbounded.
+
+Jukna~\cite{Jukna} records that no explicit $n^{1+\Omega(1)}$ lower bound is known even for depth-$2$ linear circuits. Alman and Li~\cite{AL25} prove such a bound for the Walsh--Hadamard matrix under SETH or OVC, and show that an unconditional one would give $2^{\Omega(n)}$ lower bounds for $\mathrm{SUM}\circ\mathrm{ETHR}$ circuits computing inner product mod~$2$.
+
+\section{The spectral input}
+For nonzero $M$ and $L,W\ge0$ let $P_M(L,W)$ be the price, in the sense of~\cite{OAI-F,OAI-E}, of the tensor of the diagonal operator $e_x\otimes e_y\mapsto M_{xy}e_x\otimes e_y$ with its two row legs on the left side and its two column legs on the right side of an $L\times W$ rectangle. For $s,c>0$ put $V_{s,c}(M)=2^{P_M(2s,2c)/(2(c+s))}$ and $V_{s,c}(0)=0$.
+
+\begin{fact}[OpenAI~\cite{OAI-F}, Theorem 2.1, (2.2), (2.3), Theorem 2.2]\label{fact:P}
+\begin{enumerate}
+\item[(P1)] $V_{s,c}(A+B)\le V_{s,c}(A)+V_{s,c}(B)$.
+\item[(P2)] $P_M(0,W)=W\log\rank M$ and $P_M(L,0)=L\log\supp M$.
+\item[(P3)] $P_M(L+l,W+w)\le P_M(L,W)+P_M(l,w)$.
+\item[(P4)] $P_{F_G}(L,W)=\bigl(L+\sqrt{L^2+W^2}\bigr)\log N$.
+\end{enumerate}
+\end{fact}
+
+\section{The support--rank inequality}
+Let $e(\theta)=\theta+\sqrt{1-2\theta+2\theta^2}$.
+\begin{theorem}\label{thm:splus}
+If $F_G=\sum_g M_g$ is a finite sum of matrices, then for every $0<\theta<1$,
+\[\sum_g \supp(M_g)^{\theta}\rank(M_g)^{1-\theta}\ \ge\ N^{e(\theta)}.\]
+\end{theorem}
+\begin{proof}
+Choose $s,c>0$ with $c^2+s^2=1$ and $s/(c+s)=\theta$. For $M\neq0$, (P3) and (P2) give $2(c+s)\log V_{s,c}(M)\le 2s\log\supp M+2c\log\rank M$, that is, $V_{s,c}(M)\le\supp(M)^\theta\rank(M)^{1-\theta}$. By (P1) and (P4), $N^{(1+s)/(c+s)}=V_{s,c}(F_G)\le\sum_gV_{s,c}(M_g)$, and $(1+s)/(c+s)=\theta+1/(c+s)=e(\theta)$.
+\end{proof}
+
+\begin{corollary}\label{cor:d2}
+If $UV=F_G$ then $\supp U+\supp V\ge 2N^{(1+\sqrt2)/2}$.
+\end{corollary}
+\begin{proof}
+Write $UV=\sum_k u_kv_k^{\mathsf T}$ with $\alpha_k=\supp u_k$ and $\beta_k=\supp v_k$. Each term has rank at most $1$ and support $\alpha_k\beta_k$. Theorem~\ref{thm:splus} with $\theta=\frac12$ and AM--GM give $N^{(1+\sqrt2)/2}\le\sum_k\sqrt{\alpha_k\beta_k}\le\frac12\sum_k(\alpha_k+\beta_k)$.
+\end{proof}
+
+\section{Grouping paths by degree classes}
+Fix a layered circuit $A=L_d\cdots L_1$. A node of layer $t\in\{1,\dots,d-1\}$ with in-degree $i>0$ (nonzero entries in its row of $L_t$) and out-degree $o>0$ (nonzero entries in its column of $L_{t+1}$) has class $(\lfloor\log i\rfloor,\lfloor\log o\rfloor)$; otherwise it is \emph{dead}. With $B=\lfloor\log S\rfloor+1$ there are at most $B^2$ live classes per layer. A group $g$ fixes one class $g_t$ per layer. Let $E_t(g)$ select the nodes of class $g_t$, and $M_g=L_dE_{d-1}(g)L_{d-1}\cdots E_1(g)L_1$.
+
+\begin{lemma}[Lemma G]\label{lem:G}
+(i) $\sum_gM_g=A$. (ii) If some $g_t$ is dead, then $M_g=0$. (iii) If every $g_t$ is live, then $\supp(M_g)\rank(M_g)^{d-1}\le2^d\prod_{s=1}^dS_s$.
+\end{lemma}
+\begin{proof}
+(i) holds because $\sum_aE_t(a)=I$. (ii) holds because every selected node has a zero row in $L_t$ or a zero column in $L_{t+1}$. For (iii), let $g_t=(a_t,b_t)$ and let $c_t$ be the number of selected nodes. Then $\rank M_g\le c_t$ for every $t$. A nonzero entry needs a path of nonzero wires through selected nodes. Counting such paths from the inputs gives $\supp M_g\le c_{d-1}2^{b_{d-1}+1}\prod_{t}2^{a_t+1}$. Distinct nodes have distinct in-wires, so $c_t2^{a_t}\le S_t$, and similarly $c_{d-1}2^{b_{d-1}}\le S_d$. Multiplying $\supp M_g$ by $\rank(M_g)^{d-1}\le\prod_tc_t$ gives the claim.
+\end{proof}
+For the Kronecker (Yates) circuit of the Walsh--Hadamard matrix there is one group, and the ratio in (iii) is exactly $2^{-d}$.
+
+\section{Every fixed depth}
+\begin{proposition}\label{prop:D}
+Every layered depth-$d$ linear circuit for $F_G$ satisfies
+\[N^{e(1/d)}\le2B^{2(d-1)}\Bigl(\prod_sS_s\Bigr)^{1/d}\le\frac2d(1+\log S)^{2(d-1)}S,\qquad e(1/d)=\frac{1+\sqrt{1+(d-1)^2}}d .\]
+\end{proposition}
+\begin{proof}
+Apply Theorem~\ref{thm:splus} with $\theta=1/d$ to the decomposition of Lemma~\ref{lem:G}(i). Dead groups contribute $0$. A live group contributes $(\supp M_g\rank(M_g)^{d-1})^{1/d}\le2(\prod_sS_s)^{1/d}$, and there are at most $B^{2(d-1)}$ live groups. The second inequality follows from $B\le1+\log S$ and AM--GM.
+\end{proof}
+The exponents are $e(1/d)-1=0.2071,\,0.0787,\,0.0406,\,0.0246$ for $d=2,3,4,5$, and in general $e(1/d)=1+\frac1{2d(d-1)}-O(d^{-4})$. If $S\le N(\log N)^{C}$, then $d\ge(1-o(1))(\log N/(4\log\log N))^{1/3}$.
+
+\begin{remark}\label{rem:skip}
+If wires may skip layers, subdivide them with relay nodes. This gives a layered circuit of the same depth with at most $2dS$ wires, so the exponent does not change.
+\end{remark}
+
+\begin{remark}
+Only (P4) is specific to $F_G$; Lemma~\ref{lem:G} holds for every matrix. The method gives trivial bounds for permutation and low-rank matrices, and a linear program over the exponents shows that S+ with degree classes cannot exceed $e(1/d)$. Combined with~\cite[Theorem 1.6]{AL25}, Corollary~\ref{cor:d2} for $G=(\mathbb Z/2)^n$ over $\mathbb Q$ gives a $2^{\Omega(n)}$ lower bound for $\mathrm{SUM}\circ\mathrm{ETHR}$ circuits computing inner product mod~$2$; this step is not formalized.
+\end{remark}

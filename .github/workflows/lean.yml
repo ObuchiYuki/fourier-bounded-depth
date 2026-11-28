@@ -1,0 +1,37 @@
+name: lean
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Build the Mathlib-only part (Lemma G, grouped decomposition, dead groups)
+        run: lake build
+      - name: Axioms of the Mathlib-only part
+        run: |
+          lake env lean AxiomsCore.lean | tee axioms-core.txt
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' axioms-core.txt)" = 4
+      - name: No sorry, admit, native_decide or added axioms in any module
+        run: |
+          ! grep -rnE "\bsorry\b|\badmit\b|native_decide|^\s*axiom\b" DLin/
+      - name: Committed report of the full build (against OpenAI's library)
+        run: |
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' axioms-full.txt)" = 6
+          test "$(wc -l < axioms-full.txt)" -eq 6

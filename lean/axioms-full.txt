@@ -1,0 +1,6 @@
+'DLin.splus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DLin.depth2_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DLin.LCirc.lemmaG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DLin.LCirc.sum_lowG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DLin.depthD_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DLin.depthD_lower_wires' depends on axioms: [propext, Classical.choice, Quot.sound]

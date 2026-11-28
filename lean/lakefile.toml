@@ -1,0 +1,14 @@
+# Builds the Mathlib-only part of the formalization (Lemma G and the grouped decomposition).
+# The full development (Spectral, Depth2, DepthD) imports OpenAI's library; see build-with-oai.sh.
+name = "DLin"
+defaultTargets = ["DLinCore"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+# the Mathlib revision pinned by github.com/openai/math at commit 3344da5
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "DLinCore"
+roots = ["DLin.Basic", "DLin.Circuit", "DLin.Group", "DLin.Bounds", "DLin.Paths"]

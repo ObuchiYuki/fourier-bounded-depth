@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this result, please cite it as below."
+type: software
+title: "Bounded-Depth Linear Circuits for Finite Fourier Transforms: Every Fixed Depth Needs N^{1+Omega(1/d^2)} Wires"
+abstract: >-
+  For a finite abelian group G of order N and a field in which G is admissible,
+  every layered linear circuit of depth d computing the Fourier transform of G
+  (arbitrary coefficients, unbounded fan-in) has S wires with
+  N^{(1+sqrt(1+(d-1)^2))/d} <= (2/d) (1+log2 S)^{2(d-1)} S; in depth 2,
+  S >= 2 N^{(1+sqrt 2)/2}. The bounds are corollaries of OpenAI's theorem on
+  the spectral price of character tables (2026), obtained by applying the price
+  to sums of matrices and grouping circuit paths by degree classes. All
+  theorems are machine-checked in Lean 4 on top of OpenAI's Lean library.
+  Research note; not peer-reviewed.
+authors:
+  - given-names: Yuki
+    family-names: Obuchi
+version: 1.0.0
+date-released: 2026-11-29
+repository-code: "https://github.com/ObuchiYuki/fourier-bounded-depth"
+url: "https://github.com/ObuchiYuki/fourier-bounded-depth"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - linear circuits
+  - bounded depth
+  - Fourier transform
+  - Walsh-Hadamard
+  - character table
+  - asymptotic spectrum
+  - Lean 4

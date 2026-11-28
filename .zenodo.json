@@ -1,0 +1,24 @@
+{
+  "title": "Bounded-Depth Linear Circuits for Finite Fourier Transforms: Every Fixed Depth Needs N^(1+Omega(1/d^2)) Wires",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>For a finite abelian group G of order N and a field in which N is invertible and which contains the required roots of unity, every layered linear circuit of depth d computing the Fourier transform of G (arbitrary coefficients, unbounded fan-in) has S wires with N<sup>(1+&radic;(1+(d&minus;1)<sup>2</sup>))/d</sup> &le; (2/d)(1+log<sub>2</sub> S)<sup>2(d&minus;1)</sup> S, an exponent 1 + 1/(2d(d&minus;1)) &minus; O(d<sup>&minus;4</sup>). In depth 2 the bound is S &ge; 2N<sup>(1+&radic;2)/2</sup>. The bounds are corollaries of OpenAI's theorem on the spectral price of character tables (2026): the price is applied to sums of matrices (a support&ndash;rank inequality) and combined with a combinatorial grouping of circuit paths by degree classes. All theorems are machine-checked in Lean 4 on top of OpenAI's Lean library; a standalone verifier checks the combinatorial part. Research note; not peer-reviewed.</p>",
+  "creators": [{"name": "Obuchi, Yuki"}],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": ["linear circuits", "bounded depth", "Fourier transform", "Walsh-Hadamard", "character table", "asymptotic spectrum", "Lean 4"],
+  "related_identifiers": [
+    {"identifier": "arXiv:2509.14489", "relation": "cites", "scheme": "arxiv", "resource_type": "publication-conferencepaper"},
+    {"identifier": "arXiv:2211.05217", "relation": "cites", "scheme": "arxiv", "resource_type": "publication-preprint"},
+    {"identifier": "https://github.com/openai/math", "relation": "cites", "scheme": "url", "resource_type": "software"},
+    {"identifier": "https://github.com/ObuchiYuki/fourier-bounded-depth", "relation": "isSupplementedBy", "scheme": "url", "resource_type": "software"}
+  ],
+  "references": [
+    "OpenAI (2026). The logarithmic exponent of finite Fourier transforms. OpenAI Math Release preprint, 2026-11-24. https://github.com/openai/math",
+    "OpenAI (2026). Euclidean geometry in the asymptotic spectrum of tensors. OpenAI Math Release preprint, 2026-11-24. https://github.com/openai/math",
+    "Alman, J., Li, B. (2025). Kronecker powers, orthogonal vectors, and the asymptotic spectrum. FOCS 2025. arXiv:2509.14489",
+    "Alman, J., Guan, Y., Padaki, A. (2022). Smaller low-depth circuits for Kronecker powers. arXiv:2211.05217",
+    "Jukna, S. (2012). Boolean Function Complexity: Advances and Frontiers. Springer."
+  ],
+  "version": "1.0.0"
+}
