@@ -70,6 +70,8 @@ In general $e(1/d)=1+\frac1{2d(d-1)}-O(d^{-4})$.
 
 ### Removing the logarithmic factor
 
+The tensor-power improvement in this section and its Lean formalization were contributed by [meteosimaji](https://github.com/meteosimaji) in [PR #1](https://github.com/ObuchiYuki/fourier-bounded-depth/pull/1).
+
 **Corollary.** Every layered circuit in Proposition D satisfies
 $$N^{e(1/d)}\le\Big(\prod_{s=1}^d S_s\Big)^{1/d}\le S/d.$$
 
