@@ -17,7 +17,7 @@ BASE=$(cd "$OAI" && lake env printenv LEAN_PATH 2>/dev/null)
 export LEAN_PATH="$BASE:$HERE/.build"
 mkdir -p "$HERE/.build/DLin"
 cd "$HERE"
-for m in Basic Circuit Group Bounds Paths Spectral Depth2 DepthD; do
+for m in Basic Circuit Group Bounds Paths Kronecker Spectral Depth2 DepthD DepthDLogFree; do
   echo "== DLin.$m"
   lean --root="$HERE" -o "$HERE/.build/DLin/$m.olean" "DLin/$m.lean"
 done

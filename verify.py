@@ -23,7 +23,7 @@ everything else independently of the Lean code:
      and the ratio in (c) is exactly 2^-d (the bound of Lemma G is tight up to 2^d).
   4. Character tables: for G = Z/q^r (and products) over GF(p) with p = 1 mod exp(G), the
      table is invertible (the admissibility condition); no proved bound is violated by the
-     standard depth-d Kronecker circuits (wires d * N^(1+1/d) >= N^(e(1/d))).
+     standard depth-d Kronecker circuits (wires d * N^(1+1/d) >= d * N^(e(1/d))).
 """
 import itertools
 import math
@@ -272,8 +272,8 @@ def check_characters():
     for d in range(2, 9):
         for logN in range(d, 200, d):
             N = 2.0 ** logN
-            ok &= d * N ** (1 + 1 / d) >= N ** e(1 / d)
-    check(ok, "Kronecker circuits (d * N^(1+1/d) wires) respect the lower bound N^(e(1/d))")
+            ok &= d * N ** (1 + 1 / d) >= d * N ** e(1 / d)
+    check(ok, "Kronecker circuits (d * N^(1+1/d) wires) respect the lower bound d * N^(e(1/d))")
 
 
 def main():

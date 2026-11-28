@@ -66,11 +66,34 @@ by (G3), and there are at most $B^{2(d-1)}$ live groups. The second inequality i
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
 | $e(1/d)-1$ | 0.2071 | 0.0787 | 0.0406 | 0.0246 | 0.0165 | 0.0089 |
 
-In general $e(1/d)=1+\frac1{2d(d-1)}-O(d^{-4})$. For $d=2$, Corollary S1 is sharper (no logarithmic factor).
+In general $e(1/d)=1+\frac1{2d(d-1)}-O(d^{-4})$.
 
-**Size–depth corollary (paper only).** If $S\le N(\log N)^C$, then $N^{1/(2d(d-1))-O(d^{-4})}\le (2/d)(1+\log S)^{2(d-1)}(\log N)^C$, which forces $d\ge(1-o(1))\big(\log N/(4\log\log N)\big)^{1/3}$.
+### Removing the logarithmic factor
 
-**Circuits whose wires skip layers (paper only).** Subdividing every wire that skips layers by relay nodes gives a layered circuit of the same depth with at most $2dS$ wires (the factor $2$ covers outputs that are also intermediate nodes). The exponent is unchanged.
+**Corollary.** Every layered circuit in Proposition D satisfies
+$$N^{e(1/d)}\le\Big(\prod_{s=1}^d S_s\Big)^{1/d}\le S/d.$$
+
+*Proof.* In $G^p$, the group order is $N^p$ and the exponent is unchanged. Thus the same field is admissible. Characters of $G^p$ are products of characters of the factors, so its character table is $F_G^{\otimes p}$ after reindexing. The factorization with layers $L_s^{\otimes p}$ has the same depth, with $S_s^p$ wires at layer $s$. Its total is at most $S^p$. If $B=1+\lfloor\log S\rfloor$, then $S<2^B$, so the number of degree classes per degree for the powered circuit is at most $pB$. Proposition D now gives
+$$N^{p e(1/d)}\le 2(pB)^{2(d-1)}\Big(\prod_{s=1}^d S_s\Big)^{p/d}.$$
+The $p$-th root of the prefactor tends to $1$ for fixed $d$ and $S$. Iterated squaring, as used in Lean, gives the same conclusion along $p=2^n$. The total-wire bound follows by AM–GM. $\square$
+
+**Size–depth corollary.** Let $N>1$ and $d\ge2$. Rationalizing the exponent gives
+$$e(1/d)-1=\frac{1}{d\big(d-1+\sqrt{1+(d-1)^2}\big)}\ge\frac{1}{d(2d-1)}.$$
+Taking logarithms in $S\ge dN^{e(1/d)}$ gives the exact inequality
+$$\log N\le d\big(d-1+\sqrt{1+(d-1)^2}\big)\log(S/(dN)).$$
+Since $S/(dN)\ge1$, this implies $\log N\le d(2d-1)\log(S/(dN))$. In particular,
+$S\le N(\log N)^C$ for a fixed $C>0$ forces $d=\Omega\big(\sqrt{\log N/\log\log N}\big)$.
+For $C>1/2$, this first gives $\log d\ge(1/2-o(1))\log\log N$. Substituting into
+$\log(S/(dN))\le C\log\log N-\log d$ gives
+$$d\ge (1-o(1))\sqrt{\frac{\log N}{(2C-1)\log\log N}}.$$
+
+An all-depth bound follows by writing $x=\ln N/d^2>0$ and using $e(1/d)-1\ge1/(2d^2)$.
+Then $(S/N)^2\ge d^2\exp(x)\ge\exp(1)\ln N$, since $\exp(x-1)\ge x$.
+Thus $S\ge N\sqrt{\exp(1)\ln N}$ for every layered depth $d\ge2$.
+
+**Circuits whose wires skip layers (paper only).** Subdividing every wire that skips layers by relay nodes gives a layered circuit of the same depth with at most $2dS$ wires (the factor $2$ covers outputs that are also intermediate nodes). Applying the log-free layered bound gives $S\ge\tfrac12 N^{e(1/d)}$.
+For $S\le N(\log N)^C$ with fixed $C>0$, this still forces
+$d=\Omega\big(\sqrt{\log N/\log\log N}\big)$.
 
 ## 5. Remarks
 
