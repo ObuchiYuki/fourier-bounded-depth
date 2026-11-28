@@ -115,6 +115,8 @@ Use GitHub's "Cite this repository" button, or see [CITATION.cff](CITATION.cff).
 
 ## Acknowledgments
 
+[meteosimaji](https://github.com/meteosimaji) contributed the layerwise Kronecker-power argument that removes the logarithmic factor in Proposition D, the resulting stronger size–depth trade-off and all-depth layered wire bound, and the Lean formalization in [PR #1](https://github.com/ObuchiYuki/fourier-bounded-depth/pull/1). We gratefully acknowledge this mathematical contribution.
+
 The argument was found, and its proofs, verifier and Lean formalization were drafted and checked, with the help of AI assistants (Claude by Anthropic; Gemini by Google for an independent cross-check of the mathematics). The author reviewed the final statements. The spectral theorem and its Lean formalization are OpenAI's.
 
 ## License
