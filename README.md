@@ -4,9 +4,11 @@
 
 [![verify](https://github.com/ObuchiYuki/fourier-bounded-depth/actions/workflows/verify.yml/badge.svg)](https://github.com/ObuchiYuki/fourier-bounded-depth/actions/workflows/verify.yml)
 [![lean](https://github.com/ObuchiYuki/fourier-bounded-depth/actions/workflows/lean.yml/badge.svg)](https://github.com/ObuchiYuki/fourier-bounded-depth/actions/workflows/lean.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24646305.svg)](https://doi.org/10.5281/zenodo.24646305)
 
 **Author:** Yuki Obuchi  
 **First published:** 2026-11-29  
+**DOI:** [10.5281/zenodo.24646305](https://doi.org/10.5281/zenodo.24646305) (all versions; per-version DOIs are listed on Zenodo)  
 **Status:** research note (not peer-reviewed). All theorems below are machine-checked in Lean 4 on top of OpenAI's Lean library ([lean/](lean/)).
 
 Let $G$ be a finite abelian group of order $N$ and $K$ a field in which $N$ is invertible and which contains a primitive root of unity of order $\exp(G)$. The character table $F_G$ is the matrix of the Fourier transform of $G$ over $K$ (for $G=(\mathbb Z/2)^n$ it is the Walsh–Hadamard matrix). A **layered linear circuit of depth $d$** for $F_G$ is a factorization $F_G=L_d\cdots L_1$; its **wires** are the nonzero entries of the factors, $S_s$ in layer $s$ and $S=\sum_sS_s$ in total. Coefficients are arbitrary and fan-in is unbounded.
@@ -104,7 +106,7 @@ To the best of our knowledge, the bounds above have not appeared before. Our sea
 
 Use GitHub's "Cite this repository" button, or see [CITATION.cff](CITATION.cff).
 
-> Yuki Obuchi. *Bounded-Depth Linear Circuits for Finite Fourier Transforms: Every Fixed Depth Needs N^{1+Ω(1/d²)} Wires.* Research note, 2026. https://github.com/ObuchiYuki/fourier-bounded-depth
+> Yuki Obuchi. *Bounded-Depth Linear Circuits for Finite Fourier Transforms: Every Fixed Depth Needs N^{1+Ω(1/d²)} Wires.* Research note, 2026. Zenodo. https://doi.org/10.5281/zenodo.24646305
 
 ## Acknowledgments
 
